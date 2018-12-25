@@ -17,7 +17,7 @@ The business architecture outline the key components in each layers of the proje
 
 The architecture of the technology stacks (coding language, frameworks, libraries, styles, etc) used in the project. Here gives an example:
 
-![technology architecture](image/outline_design/tech_architecture_sample.png)
+![technology architecture](image/outline_design/tech_architecture.jpeg)
 
 ## Deployment Topology (部署结构)
 

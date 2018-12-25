@@ -6,6 +6,10 @@
 
     该项目为X-Lab实验室的云平台可靠性测试项目。
 
+    ![项目需求分析](./image/requirement_specification/res_distribution.jpeg)
+
+    上图为云平台可靠性测试项目在X-Lab的分工图。项目将收集测试数据和云平台数据提供给其他项目组。
+
     项目通过Rancher + Kubernetes + Docker构建微服务受测云平台Sock-shop，通过Conductor + Ansible运行测试用例，进行压力测试与故障注入。同时利用docker + Prometheus + Grafana的组合对云平台的运行情况进行监控，利用Ansible-operator向其他项目组提供数据收集接口。使用Jenkins将上述过程整合为自动化流程，最终达到测试云平台可靠性的目的。
 
 
