@@ -1,9 +1,9 @@
 # Ansible_Operator
 ## Specification
 
-- [Requirement Specification](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/Requirement-Specification)
-- [High-level Design](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/High-level-Design)
-- [Detailed Design](https://github.com/XLab-Tongji/Operation_KnowledgeGraph/wiki/Detailed-Design)
+- [Requirement Specification](https://github.com/XLab-Tongji/Ansible_Operator/wiki/Requirement-Specification)
+- [High-level Design](https://github.com/XLab-Tongji/Ansible_Operator/wiki/High-level-Design)
+- [Detailed Design](https://github.com/XLab-Tongji/Ansible_Operator/wiki/Detailed-Design)
 
 ## Deployment Document
 

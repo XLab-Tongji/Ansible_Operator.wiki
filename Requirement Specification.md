@@ -44,7 +44,7 @@
 - Kubernetes高可用性需求规约
  针对Kubernetes的高可用性测试的目的在于收集服务器运行数据，这些数据将交由其它项目小组进行分析。在测试过程中，针对各个具体情况，提供了若干测试用例。
 - 需求用例
-![项目需求分析](./image/ProjectRequirementSpecification.png)
+![项目需求分析](./image/requirement_specification/RequirementSpecification.png)
 
 
 
