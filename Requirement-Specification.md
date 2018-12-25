@@ -102,7 +102,7 @@ mysql-《yardstick_mysql》<br>
 
 ### Testing-Schduler相关用例
 
-<img src="/Users/nickel/Git/Ansible_Operator.wiki/image/requirement_specification/testing_schduler.png">
+<img src="/Users/nickel/Git/Ansible_Operator.wiki/image/requirement_specification/schduler.png">
 
 #### 用例: Collect Data
 
