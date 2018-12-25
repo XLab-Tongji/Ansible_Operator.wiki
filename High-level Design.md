@@ -19,6 +19,8 @@ The architecture of the technology stacks (coding language, frameworks, librarie
 
 ![technology architecture](image/outline_design/tech_architecture.jpeg)
 
+![Ansible technology architecture](image/lk/ansible.png)
+
 ## Deployment Topology (部署结构)
 
 Deployment Topology shows how the whole project is deployed in the physical environment, including servers, VMs/containers, networks, key components, etc. A overview picture is required to show the topology. Here is a sample picture of Deployment Topology:
