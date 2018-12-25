@@ -6,6 +6,10 @@
 
     该项目为X-Lab实验室的云平台可靠性测试项目。
 
+    ![项目需求分析](./image/requirement_specification/res_distribution.jpeg)
+
+    上图为云平台可靠性测试项目在X-Lab的分工图。项目将收集测试数据和云平台数据提供给其他项目组。
+
     项目通过Rancher + Kubernetes + Docker构建微服务受测云平台Sock-shop，通过Conductor + Ansible运行测试用例，进行压力测试与故障注入。同时利用docker + Prometheus + Grafana的组合对云平台的运行情况进行监控，利用Ansible-operator向其他项目组提供数据收集接口。使用Jenkins将上述过程整合为自动化流程，最终达到测试云平台可靠性的目的。
 
 
@@ -94,9 +98,48 @@ mysql-《yardstick_mysql》<br>
 
 <img src="./image/requirement_specification/overall_usecase.png">
 
+
+
+### Testing-Schduler相关用例
+
+<img src="/Users/nickel/Git/Ansible_Operator.wiki/image/requirement_specification/schduler.png">
+
+#### 用例: Collect Data
+
+**用例编号 CollectDataUC1**
+
+#### Description
+
+该用例允许Ansible-Operator收集被测试系统运行状态信息
+
+#### Participants
+
+Ansible-Operator
+
+#### Pre-condition 
+
+Sock-Shop已经成功运行,并且Ansible-Operator已经被成功部署
+
+#### Process Flow
+
+**Basic Flow**
+
+1. Ansible-Operator调用组件对系统进行Namespce,Node,Pod,Service,Deployment相关信息描述
+1. 汇总信息，形成系统信息的总体描述
+
+#### Exceptions (Optional)
+
+无
+
+#### Post-condition 
+
+无
+
+
+
+
+
 ### 运维知识图谱 相关用例
-
-
 
 <img src="./image/requirement_specification/knowledge_graph_usecase.png">
 
