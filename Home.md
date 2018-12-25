@@ -14,3 +14,7 @@
 - [DockerLearningReport](https://github.com/XLab-Tongji/Ansible_Operator/wiki/DockerLearningReport)
 - [AnsibleLearningReport](https://github.com/XLab-Tongji/Ansible_Operator/wiki/AnsibleLearningReport)
 - [KubernetesSLearningReport](https://github.com/XLab-Tongji/Ansible_Operator/wiki/K8SLearningReport)
+- [HAGuideLearningReport](https://github.com/XLab-Tongji/Ansible_Operator/wiki/HAGuideLearningReport)
+- [YardstickLearningReport](https://github.com/XLab-Tongji/Ansible_Operator/wiki/YardstickLearningReport)
+- [JenkinsLearningReport-sty](https://github.com/XLab-Tongji/Ansible_Operator/wiki/JenkinsLearningReport-sty)
+
