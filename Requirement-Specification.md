@@ -98,9 +98,48 @@ mysql-《yardstick_mysql》<br>
 
 <img src="./image/requirement_specification/overall_usecase.png">
 
+
+
+### Testing-Schduler相关用例
+
+<img src="/Users/nickel/Git/Ansible_Operator.wiki/image/requirement_specification/testing_schduler.png">
+
+#### 用例: Collect Data
+
+**用例编号 CollectDataUC1**
+
+#### Description
+
+该用例允许Ansible-Operator收集被测试系统运行状态信息
+
+#### Participants
+
+Ansible-Operator
+
+#### Pre-condition 
+
+Sock-Shop已经成功运行,并且Ansible-Operator已经被成功部署
+
+#### Process Flow
+
+**Basic Flow**
+
+1. Ansible-Operator调用组件对系统进行Namespce,Node,Pod,Service,Deployment相关信息描述
+1. 汇总信息，形成系统信息的总体描述
+
+#### Exceptions (Optional)
+
+无
+
+#### Post-condition 
+
+无
+
+
+
+
+
 ### 运维知识图谱 相关用例
-
-
 
 <img src="./image/requirement_specification/knowledge_graph_usecase.png">
 
