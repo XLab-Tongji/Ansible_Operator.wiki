@@ -39,7 +39,7 @@
   Grafana是一个开源的度量分析和可视化套件。它最常用于可视化基础设施和应用程序分析的时间序列数据，但也用于许多其他领域，包括工业传感器，家庭自动化，天气和过程控制。
 
 
-## 项目需求分析
+## 项目需求分析 (Rquirement Analysis )
 
 - Kubernetes高可用性需求规约
  针对Kubernetes的高可用性测试的目的在于收集服务器运行数据，这些数据将交由其它项目小组进行分析。在测试过程中，针对各个具体情况，提供了若干测试用例。
@@ -90,33 +90,43 @@ mysql-《yardstick_mysql》<br>
 
 <br>
 
-## 用例分析
+## 用例分析(Use Case Analysis)
+
+<img src="./image/requirement_specification/overall_usecase.png">
+
+###运维知识图谱 相关用例
 
 
-#### 用例: 部署
 
+<img src="./image/requirement_specification/knowledge_graph_usecase.png">
 
+#### 用例: Collect Data
+
+**用例编号 CollectDataUC1**
 
 #### Description
 
-Describes what the use case do.
+该用例允许Ansible-Operator收集被测试系统运行状态信息
 
 #### Participants
 
-Who (Users, systems) will attend the use case.
+Ansible-Operator
 
-#### Pre-condition (Optional)
+#### Pre-condition 
 
-The conditions should be satisfied before the use case starts.
-
-#### Post-condition (Optional)
-
-The conditions will be satisfied after the use case finishes.
+Sock-Shop已经成功运行,并且Ansible-Operator已经被成功部署
 
 #### Process Flow
 
-The process of the test case, either text descriptiopn or flow charts can be used here.
+**Basic Flow**
+
+1. Ansible-Operator调用组件对系统进行Namespce,Node,Pod,Service,Deployment相关信息描述
+1. 汇总信息，形成系统信息的总体描述
 
 #### Exceptions (Optional)
 
-Exceptions of the use case and how it is resolved.
+无
+
+#### Post-condition 
+
+无
