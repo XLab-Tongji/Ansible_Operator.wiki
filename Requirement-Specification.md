@@ -60,7 +60,7 @@
 
 ### Testing-Schduler相关用例
 
-<img src="/Users/nickel/Git/Ansible_Operator.wiki/image/requirement_specification/schduler.png">
+<img src="./image/requirement_specification/schduler.png">
 
 #### 用例: Collect Data
 
