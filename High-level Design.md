@@ -7,6 +7,14 @@
 ![img](./image/outline_design/Jenkins.png)
 
 
+
+##### Testing-Scheduler
+
+![](./image/qxc/Prototype Design_TS.png)
+
+
+
+
 ## Technology Architecture (技术架构)
 
 ![technology architecture](image/outline_design/tech_architecture.jpeg)
