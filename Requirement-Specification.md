@@ -60,7 +60,74 @@
 
 ### Testing-Schduler相关用例
 
-<img src="./image/requirement_specification/schduler.png">
+<img src="./image/requirement_specification/UseCaseDiagram_TS.jpg">
+
+
+
+#### 用例: Edit Service
+
+**用例编号 Testing-Scheduler1**
+
+#### Description
+
+该用例允许Testing-Scheduler用户与系统管理员对系统的 Service进行添加/删除/编辑的操作。Service 实体在系统中被用于描述系统当前支持的任务类型。
+
+#### Participants
+
+Testing-Scheduler
+
+#### Pre-condition 
+
+Testing-Scheduler已成功部署运行，受测平台已提供对应API。
+
+#### Process Flow
+
+**Basic Flow**
+
+1. 用户根据受测平台提供的API接口，新增Service，并编辑其host地址，API参数信息，请求方式，请求模板。
+2. Testing-Scheduler 会将Service以文件的形式保存至后台。
+
+#### Exceptions (Optional)
+
+1. 在编辑Service内容时，api可以重名，可能会导致非主观批量删除操作。
+
+#### Post-condition 
+
+
+
+#### 用例: Edit Testcase
+
+**用例编号 Testing-Scheduler2**
+
+#### Description
+
+该用例允许用户根据提前编辑好的Service信息，编辑测试用例，调用Service，执行对应的功能。
+
+#### Participants
+
+Testing-Scheduler
+
+#### Pre-condition 
+
+Testing-Scheduler 已成功部署运行，对应Service已编写并成功保存在后台。
+
+#### Process Flow
+
+**Basic Flow**
+
+1. 用户先在Test Case 编写界面选择要调用的Service，并根据Service的描述填写参数信息，编写并保存Step。
+2. 随后用户需要在Flow 编辑界面添加Flow，并完成对Step 的编排。
+3. Testing-Scheduler 会将Test Case 以文件的形式保存至后台。
+
+#### Exceptions (Optional)
+
+无
+
+#### Post-condition 
+
+无
+
+
 
 #### 用例: Collect Data
 
@@ -83,7 +150,7 @@ Sock-Shop已经成功运行,并且Ansible-Operator已经被成功部署
 **Basic Flow**
 
 1. Ansible-Operator调用组件对系统进行Namespce,Node,Pod,Service,Deployment相关信息描述
-1. 汇总信息，形成系统信息的总体描述
+2. 汇总信息，形成系统信息的总体描述
 
 #### Exceptions (Optional)
 
@@ -92,6 +159,8 @@ Sock-Shop已经成功运行,并且Ansible-Operator已经被成功部署
 #### Post-condition 
 
 无
+
+
 
 
 
