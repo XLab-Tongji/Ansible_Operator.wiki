@@ -52,48 +52,6 @@
 
 
 
-OPNFV-F版本-测试改进
-
-
-
-更多相关信息见根据OPNFV-F版本的Yardstick计划文档《Yardstick-HA-F》<br>
-
-- 全部测试组件<br>
-nova类:nova-api,nova-schedule,nova-compute,nova-flavor-list;nova-create-flavor;nova-flavor-checker<br>
-Glance类：GlanceAPIServer,GlanceRegistryServer<br>
-Swift类<br>
-cinder类：cinder-api,cinder-schedule,cinder-volume,cinder-list<br>
-Neutorn类<br>
-Horizon类<br>
-keystone类：Idemity,Token,Catalog,Policy<br>
-ceilometer类<br>
-mysql(涉及nova、flavor、glance类组件)<br><br>
-- 目前经过测试的测试组件<br>
-目前的测试流程中，涉及到的Openstack组件具体如下：<br>
-nova-api<br>
-neutron server<br>
-keystone<br>
-glance-api<br>
-cinder api<br>
-swift stat;swift-proxy<br>
-nova-image-list;neutron-router-list;heat-stack-list;cinder-list<br>
-nova-flavor-list;nova-create-flavor;nova-flavor-checker<br><br>
-- 待测测试组件<br>
-nova类:nova-schedule,nova-conductor,nova-compute<br>
-Glance类：GlanceAPIServer,GlanceRegistryServer<br>
-Swift类:除swift stat;swift-proxy<br>
-cinder类：cinder-schedule,cinder-volume<br>
-Neutorn类:除neutron-router-list;<br>
-Horizon类<br>
-ceilometer类<br>
-mysql<br><br>
-如上，是尚未经过测试的组件。针对其中的nova-schedule、nova-conductor、mysql(标粗处),我们开发了三个新的测试用例来测试这些组件。<br>以下是我们所开发测试用例对应的测试文档：<br>
-nova-schedule-《yardstick_ha_tc014》<br>
-nova-conductor-《yardstick_ha_tc015》<br>
-mysql-《yardstick_mysql》<br>
-
-<br>
-
 ## 用例分析(Use Case Analysis)
 
 <img src="./image/requirement_specification/overall_usecase.png">
@@ -171,5 +129,52 @@ Sock-Shop已经成功运行,并且Ansible-Operator已经被成功部署
 无
 
 #### Post-condition 
+
+无
+
+### 自动化部署相关用例
+
+![img](./image/requirement_specification/Automatic Deployment.png)
+
+#### 用例：Automatic Deployment
+
+**用例编号 AutoDeploy1**
+
+#### Description
+
+该用例允许运维人员通过Jenkins的Web浏览器界面自动化部署测试平台与测试工具
+
+#### Participants
+
+Jenkins
+
+#### Pre-condition
+
+Jenkins被正确部署在指定服务器上，并且其余的远程服务器配置已被添加到Jenkins系统中，运维人员成功登陆Jenkins平台
+
+#### Process Flow
+
+##### Basic Flow
+
+1. 运维人员选择指定的流水线项目或单个项目进行构建
+2. 如果选择构建流水线项目
+   1. 清理流水线项目在上一次构建中各阶段的产物
+   2. 尝试构建流水线项目，顺序执行脚本中的各阶段的各条指令
+   3. 构建成功，展示各阶段的部署状态和时间
+3. 如果选择构建单个项目
+   1. 清理单个项目在上一次构建中的产物
+   2. 尝试构建单个项目，顺序执行各条指令
+   3. 构建成功
+
+##### Alternative Flow
+
+1. 运维人员编辑各个项目的构建脚本
+
+#### Exception
+
+1. 项目构建失败
+2. 发送通知邮件到指定邮箱，邮件包含构建过程中输出的命令行信息
+
+#### Post-Condition
 
 无
