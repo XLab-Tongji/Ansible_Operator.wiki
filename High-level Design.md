@@ -15,6 +15,7 @@
 
 
 
+
 ## Technology Architecture (技术架构)
 
 ![technology architecture](image/outline_design/tech_architecture.jpeg)

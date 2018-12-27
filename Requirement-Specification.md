@@ -109,15 +109,85 @@ Testing-Scheduler
 
 #### Pre-condition 
 
-Testing-Scheduler 已成功部署运行，对应Service已编写并成功保存在后台。
+Testing-Scheduler 已成功部署运行，该Test Case调用的对应Service已编写并成功保存在后台。
 
 #### Process Flow
 
 **Basic Flow**
 
-1. 用户先在Test Case 编写界面选择要调用的Service，并根据Service的描述填写参数信息，编写并保存Step。
-2. 随后用户需要在Flow 编辑界面添加Flow，并完成对Step 的编排。
-3. Testing-Scheduler 会将Test Case 以文件的形式保存至后台。
+1. 用户先在Test Case 编写界面选择要调用的Service，并根据Service的描述填写参数信息，编写并保存Step
+2. 如果选择调用压力测试相关的Service
+   1. 添加Flow，对FLow进行排序并执行保存操作。
+   2. 保存成功，等待压力相关测试的调用
+3. 如果选择其他用途的Service
+   1. 添加Flow，对Flow进行排序并执行保存操作。
+   2. 保存成功。
+
+#### Exceptions (Optional)
+
+无
+
+#### Post-condition 
+
+无
+
+
+
+#### 用例: Testing Schedule
+
+**用例编号 Testing-Scheduler3**
+
+#### Description
+
+该用例允许用户运行提前编辑好的Test Case，以此来调用对应Service，完成任务编排的操作
+
+#### Participants
+
+Testing-Scheduler
+
+#### Pre-condition 
+
+Testing-Scheduler 已成功部署运行，要调用的Test Case已编写并成功保存在后台。
+
+#### Process Flow
+
+**Basic Flow**
+
+1. 用户选择General 类型的Test Case并运行 
+2. Testing-Scheduler 向后台发送请求并响应，完成任务编排功能。
+
+#### Exceptions (Optional)
+
+无
+
+#### Post-condition 
+
+无
+
+
+
+#### 用例: Stress Simulation
+
+**用例编号 Testing-Scheduler4**
+
+#### Description
+
+该用例允许用户根据提前编辑好的压力测试Test Case，调用对应的Service，实现对待测平台的压力注入
+
+#### Participants
+
+Testing-Scheduler
+
+#### Pre-condition 
+
+Testing-Scheduler 已成功部署运行，该压力相关Test Case已编写并成功保存在后台。
+
+#### Process Flow
+
+**Basic Flow**
+
+1. 用户选择压力相关的Test Case并运行 
+2. Testing-Scheduler 向后台发送请求并响应，完成对待测平台的压力模拟注入。
 
 #### Exceptions (Optional)
 
