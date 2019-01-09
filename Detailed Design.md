@@ -24,7 +24,7 @@ In some projects there will be some complicated algorithms. This section is used
 
 
 
-![class](./image/detailed_design/ansible CD.png)
+![class](./image/detailed_design/ansibleCD.png)
 
 ---
 ### K8sObserver
