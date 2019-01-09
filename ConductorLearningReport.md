@@ -1,4 +1,103 @@
-# 基本概念
+# Conductor
+
+## 功能简介
+
+### 基本概念
+
+​	**微服务：**微服务架构是一种将单应用程序作为一套小型服务开发的方法，每种应用程序都在其自己的进程中运行，并与轻量级机制（通常是HTTP资源的API）进行通信。这些服务是围绕业务功能构建的，可以通过全自动部署机制进行独立部署。	
+
+​	**Conductor：**Conductor是由Netflix编写的基于[发布/订阅模式](https://blog.csdn.net/nini_boom/article/details/78773580)的微服务编排工具，Conductor在过程中充当发布订阅调度中心，是面向如下需求设计的：
+
+- 以蓝图为主，基于JSON DSL的蓝图定义了执行流程；
+- 跟踪和管理工作流；
+- 能够暂停，恢复和重新启动流程；
+- 用户界面可视化流程；
+- 能够在需要时同步处理所有任务；
+- 能够扩展到数百万个同时运行的流程；
+- 由客户抽象的排队服务提供后端支持；
+- 能够通过HTTP或其他传输操作，例如gRPC；
+
+
+
+## High-Level Design
+
+#### **技术架构：**
+
+![1](./image/qxc/Conductor_1.png)
+
+​	在发动机的核心是一个状态机服务又名的决策服务。随着工作流事件的发生（例如任务完成，故障等），决策者将工作流程蓝图与工作流程的当前状态相结合，识别下一个状态，并安排适当的任务和/或更新工作流的状态。
+
+
+
+#### 任务执行实现：
+
+![2](./image/qxc/Conductor_2.png)
+
+​	由Worker实现的Tasks通过API层进行通信。Worker通过实现可由业务流程引擎调用的REST端点或实现定期检查待处理任务的轮询机制来实现此目的。Worker是幂等无状态的功能。轮询模型允许我们处理worker背后的压力，并在可能的情况下根据队列深度提供自动可扩展。Conductor提供API来检查可用于自动调整工作实例的每个Worker的工作负载大小。
+
+
+
+## Getting Started
+
+### 一般build：
+
+**下载资源**
+
+```
+git clone git@github.com:Netflix/conductor.git
+```
+
+**启动本地服务器**
+
+```
+cd server
+../gradlew server
+# wait for the server to come online
+```
+
+可以在<http://localhost:8080/>下检索查看Conductor 提供的API
+
+**启动UI界面**
+
+```
+cd ui
+gulp watch
+```
+
+在http://localhost:3000/ 下查看Conductor 的UI界面
+
+
+
+### 使用docker-compose build
+
+```
+cd docker
+docker-compose up
+```
+
+在http://localhost:5000/ 下查看Conductor 的UI界面
+
+
+
+### build注意事项：
+
+​	上述教程步骤来自官方文档，然而在进行docker-compose build时，往往会提示找不到image。是官方的文档中忽略了build image 这一步。因此需要用户手动进入server 文件夹中build 对应镜像。
+
+
+
+## 与Testing-Scheduler 的关系
+
+​	Testing-Scheduler在构建部署时首先从git拉取Conductor 至后台，之后同样利用docker 在服务器启动Conductor 的相关容器，使得服务器中先拥有一个部署完成的Conductor server 与ui。
+
+​	Testing-Scheduler部署成功后，需首先完成Service 与testcase 的编写，在运行testcase 时，服务器根据service 信息，将testcase 编辑成一份Conductor 可识别的json 输入脚本，同时将脚本文件发送给已经搭建完成的Conductor 服务器，其余的工作由Conductor 接管，完成微服务的具体实现。
+
+​	Testing-Scheduler 在测试过程中实现输入文本的转换和微服务的任务编排工作。
+
+
+
+
+
+# 基本任务形式与模板
 
 ## 1. 基本定义
 
@@ -63,8 +162,6 @@
 ## 2. 详细介绍
 
 ### 2.1 任务：
-
-
 
 **补充说明：**Conductor 维护一个工人任务类型的注册表。因此在工人任务投入工作流之前必须注册该任务的任务类型。
 
@@ -699,192 +796,6 @@ Contrib moudle 提供服务器持续监听的一个SQS 集成体，在该集成�
 event_produced —— 生成事件的name
 
 
-
-# 组织架构
-
-## 基本框架
-
-*文档中也有涉及
-
-![](C:\Users\Xuchen\Desktop\conductor-architecture.png)
-
-
-
-可以看出，在用户交互的不同操作中调用的API服务是不同的。
-
-任务流的管理由Workflows实现；工作流程或任务的定义由Metadata实现；任务的管理由Tasks实现。
-
-基于以上依赖关系，Conductor提供Workflow, Task, Decider, Queue 四项服务。
-
-同时，由Dynomite 作为存储后端，承担存储的功能。
-
-**PS：**Dynomite —— 与Conductor 同为Netflix 开发的工具，根据亚马逊的Dynamo设计，是一个高可用、高性能、支持跨数据中副本的分布式存储代理层。
-
-
-
-## 运行模式
-
-![](C:\Users\Xuchen\Desktop\overview.png)
-
-**文档复读：**
-
-由Worker实现的Tasks通过API层进行通信。
-
-Worker通过实现可由业务流程引擎调用的REST端点或实现定期检查待处理任务的轮询机制来实现此目的。
-
-Worker是幂等无状态的功能。轮询模型允许我们处理worker背后的压力，并在可能的情况下根据队列深度提供自动可扩展性。
-
-Conductor提供API来检查可用于自动调整工作实例的每个工作人员的工作负载大小。
-
-
-
-
-
-# 事件处理
-
-## 1.介绍
-
-​	Conductor 的事件（event）在工作流之间提供了<u>松散耦合</u>（？)以及对在外部系统生产或消费的事件的支持。
-
-具体包括：
-
- 	1. 同时支持在外部系统（如：SQS等）或内部为Conductor 产生事件或消息。
- 	2. 在发生匹配某种预设条件的事件后，可启动工作流。
-
-
-
-​	除此之外，Conductor 提供**子工作流（SUB_WORKFLOW）**，从而实现在父工作流中嵌套子工作流。
-
-​	**事件支持（Eventing supports）**提供了类似的功能，且不需要显式地添加依赖，同时还提供了即发即弃（**fire-and-forget**）的样式集成。
-
-
-
-
-
-## 2. 事件任务
-
-**事件任务（Event Task）**，提供了将事件或消息发布到Conductor或一个像SQS的内部事件系统的功能。
-
-事件任务往往会在为工作流和任务创建基于事件的依赖项时发挥重大作用。
-
-
-
-
-
-## 3. 事件处理程序
-
-**事件处理程序（Event Handlers）**是事先注册的监听器，当一种匹配的事件发生时，事件处理程序将会执行下述动作中的一种：
-
- 1. 启动一个工作流；
-
- 2. 挂掉（fail）一项任务
-
- 3. 完成一项任务
-
-**PS**：事件处理程序可以被预设为监听Conductor事件或者一项内部事件（如：SQS）。
-
-​	
-
-**配置方式：**事件处理程序通过/event/API 配置
-
-
-
-**结构规范：**
-
-```json
-{
-    "name": "descriptive unique name", 
-    "event": "event_type:event_location",
-    "condition": "boolean condition",
-    "actions": ["see examples below"]
-}
-```
-
-
-
-**约束条件：**
-
-​	**约束条件（condition）**是最终必须得出布尔值的表达式。Javascript 语法也可以用于评估约束条件，该评估是基于**反馈信息（payload）**的。只有当约束条件被评估位true 时，动作才算执行完成。
-
-
-
-**举例**：
-
-**payload：**
-
-```json
-{
-    "fileType": "AUDIO",
-    "version": 3,
-    "metadata": {
-       length: 300,
-       codec: "aac"
-    }
-}
-```
-
-**评估处理：**
-
-.version > 1					————		true
-
-.version >10 					————		false
-
-.metadata.length == 300 		————		true
-
-
-
-**动作（Actions）**实例：
-
-**启动一个工作流：**
-
-```json
-{
-    "action": "start_workflow",
-    "start_workflow": {
-        "name": "WORKFLOW_NAME",
-        "version": <optional>
-        "input": {
-            "param1": "${param1}" 
-        }
-    }
-}
-```
-
-**完成一个任务：**
-
-```json
-{
-    "action": "complete_task",
-    "complete_task": {
-      "workflowId": "${source.externalId.workflowId}",
-      "taskRefName": "task_1",
-      "output": {
-        "response": "${source.result}"
-      }
-    },
-    "expandInlineJSON": true
-}
-```
-
-**挂掉（Fail）一个任务：**
-
-```json
-{
-    "action": "fail_task",
-    "fail_task": {
-        "workflowId": "${source.externalId.worlflow}",
-        "taskRefName": "task_1",
-        "output": {
-            "response": "${source.result}"
-        }
-    },
-    "expandInlineJSON": true
-}
-```
-
-
-
-上述内容的输入或输出均符合工作流的表达式。
 
 
 
