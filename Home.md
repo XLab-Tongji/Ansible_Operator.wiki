@@ -21,4 +21,5 @@
 - [JenkinsLearningReport-zwz](https://github.com/XLab-Tongji/Ansible_Operator/wiki/JenkinsLearningReport-zwz)
 - [OpenStackLearningReport](https://github.com/XLab-Tongji/Ansible_Operator/wiki/OpenStackLearningReport)
 - [OPNFVLearningReport](https://github.com/XLab-Tongji/Ansible_Operator/wiki/OPNFVLearningReport)
+- [ConductorLearningReport](https://github.com/XLab-Tongji/Ansible_Operator/wiki/ConductorLearningReport)
 
