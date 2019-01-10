@@ -30,14 +30,15 @@
 
 
 
-
-
-
-
 ## Deployment Topology (部署结构)
 
 ![deployment topology](./image/outline_design/deployment.png)
 
+## Data Models (数据建模)
+
+Ansible Entity-Relation Design
+
+![Ansible ER diagram](./image/outline_design/er.png)
 
 ## Interface Specifications （接口规约）
 
