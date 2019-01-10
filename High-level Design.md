@@ -10,7 +10,11 @@
 
 ##### Testing-Scheduler
 
-![](./image/qxc/Prototype Design_TS.png)
+![1](./image/qxc/Prototype Design_TS_1.png)
+
+
+
+![2](./image/qxc/Prototype Design_TS_2.png)
 
 
 
@@ -21,6 +25,12 @@
 ![technology architecture](image/outline_design/tech_architecture.jpeg)
 
 ![Ansible technology architecture](image/lk/ansible.png)
+
+![Testing-Scheduler technology architecture](./image/qxc/Technology Architecture_TS.png)
+
+
+
+
 
 ## Deployment Topology (部署结构)
 

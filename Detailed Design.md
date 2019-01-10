@@ -26,6 +26,14 @@ In some projects there will be some complicated algorithms. This section is used
 
 ![class](./image/detailed_design/ansibleCD.png)
 
+
+
+**Testing-Scheduler**
+
+![Testing-scheduler](./image/qxc/ClassDiagram_TS.png)
+
+
+
 ---
 ### K8sObserver
 
