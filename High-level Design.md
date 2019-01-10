@@ -8,7 +8,7 @@
 
 
 
-##### Testing-Scheduler
+##### Testing Scheduler
 
 ![1](./image/qxc/PrototypeDesign_TS_1.png)
 
@@ -22,9 +22,15 @@
 
 ## Technology Architecture (技术架构)
 
+### 总体架构
+
 ![technology architecture](image/outline_design/tech_architecture.jpeg)
 
+### Ansible Operator架构
+
 ![Ansible technology architecture](image/lk/ansible.png)
+
+### Testing Scheduler架构
 
 ![Testing-Scheduler technology architecture](./image/qxc/TechnologyArchitecture_TS.png)
 
@@ -36,7 +42,17 @@
 
 ## Deployment Topology (部署结构)
 
+### 总体部署结构
+
 ![deployment topology](./image/outline_design/deployment.png)
+
+### Sock Shop及其监控部署结构
+
+![sock shop deployment](./image/outline_design/SockShop部署图.png)
+
+### Testing Scheduler部署图
+
+![Testing Scheduler deployment](./image/outline_design/TestingScheduler部署图.png)
 
 
 ## Interface Specifications （接口规约）
