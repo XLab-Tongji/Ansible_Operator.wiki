@@ -56,7 +56,8 @@
 
 Ansible Entity-Relation Design
 
-![Ansible ER diagram](./image/outline_design/er.png)
+![Ansible ER diagram](./image/outline_design/ER.png)
+
 
 
 ## Interface Specifications （接口规约）
