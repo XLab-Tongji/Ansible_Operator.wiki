@@ -10,11 +10,11 @@
 
 ##### Testing-Scheduler
 
-![1](./image/qxc/Prototype Design_TS_1.png)
+![1](./image/qxc/PrototypeDesign_TS_1.png)
 
 
 
-![2](./image/qxc/Prototype Design_TS_2.png)
+![2](./image/qxc/PrototypeDesign_TS_2.png)
 
 
 
@@ -26,7 +26,9 @@
 
 ![Ansible technology architecture](image/lk/ansible.png)
 
-![Testing-Scheduler technology architecture](./image/qxc/Technology Architecture_TS.png)
+![Testing-Scheduler technology architecture](./image/qxc/TechnologyArchitecture_TS.png)
+
+
 
 
 
