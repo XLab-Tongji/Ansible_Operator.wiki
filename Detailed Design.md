@@ -6,9 +6,17 @@
 
 ## Process Flow Design （过程流设计）
 
-The sequence diagram is required, to show the whole process of the system from the entry point to the end point, for each user scenario. Here gives a sample: 
+#### 用例: 故障模拟
 
-![process](image/detailed_design/process_flow_sample.png)
+![process](image/detailed_design/FaultInject.png)
+
+#### 用例: 收集测试数据
+
+![process](image/detailed_design/Prometheus.png)
+
+#### 用例: 获取Kubernetes架构数据和运维实体数据
+
+![process](image/detailed_design/Kubernetes.png)
 
 ## Algorithm Design (算法设计)
 

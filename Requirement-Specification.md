@@ -273,7 +273,7 @@ Sock-Shop已经成功运行,并且Ansible-Operator已经被成功部署
 
 ### 自动化部署相关用例
 
-![img](./image/requirement_specification/Automatic Deployment.png)
+![img](./image/requirement_specification/Automatic_Deployment.png)
 
 #### 用例：Automatic Deployment
 
