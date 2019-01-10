@@ -48,11 +48,11 @@
 
 ### Sock Shop及其监控部署结构
 
-![sock shop deployment](./image/outline_design/SockShop部署图.png)
+![sock shop deployment](./image/outline_design/SockShopDeployment.png)
 
 ### Testing Scheduler部署图
 
-![Testing Scheduler deployment](./image/outline_design/TestingScheduler部署图.png)
+![Testing Scheduler deployment](./image/outline_design/TestingSchedulerDeployment.png)
 
 
 ## Interface Specifications （接口规约）
