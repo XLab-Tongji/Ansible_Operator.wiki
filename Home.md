@@ -17,4 +17,8 @@
 - [HAGuideLearningReport](https://github.com/XLab-Tongji/Ansible_Operator/wiki/HAGuideLearningReport)
 - [YardstickLearningReport](https://github.com/XLab-Tongji/Ansible_Operator/wiki/YardstickLearningReport)
 - [JenkinsLearningReport-sty](https://github.com/XLab-Tongji/Ansible_Operator/wiki/JenkinsLearningReport-sty)
+- [DockerLearningReport-zwz](https://github.com/XLab-Tongji/Ansible_Operator/wiki/DockerLearningReport-zwz)
+- [JenkinsLearningReport-zwz](https://github.com/XLab-Tongji/Ansible_Operator/wiki/JenkinsLearningReport-zwz)
+- [OpenStackLearningReport](https://github.com/XLab-Tongji/Ansible_Operator/wiki/OpenStackLearningReport)
+- [OPNFVLearningReport](https://github.com/XLab-Tongji/Ansible_Operator/wiki/OPNFVLearningReport)
 
