@@ -3,7 +3,8 @@
 
 - [Requirement Specification](https://github.com/XLab-Tongji/Ansible_Operator/wiki/Requirement-Specification)
 - [High-level Design](https://github.com/XLab-Tongji/Ansible_Operator/wiki/High-level-Design)
-- [Detailed Design](https://github.com/XLab-Tongji/Ansible_Operator/wiki/Detailed-Design)
+- [Detailed Design_Ansible](https://github.com/XLab-Tongji/Ansible_Operator/wiki/Detailed-Design_Ansible)
+- [Detailed Design_Testing Scheduler](https://github.com/XLab-Tongji/Ansible_Operator/wiki/Detailed-Design_TestingScheduler)
 
 ## Deployment Document
 
