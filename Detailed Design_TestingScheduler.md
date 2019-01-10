@@ -16,7 +16,7 @@
 
 
 
-![Testing-scheduler](E:/%23ImportantFiles/CodeProject/Ansible_Operator.wiki/image/qxc/ClassDiagram_TS.png)
+![Testing-scheduler](./image/qxc/ClassDiagram_TS.png)
 
 
 
