@@ -56,6 +56,14 @@ Ansible Entity-Relation Design
 
 
 
+
+
+Testing-Scheduler Entity-Relation Design
+
+![TS](./image/outline_design/ER_TS.png)
+
+
+
 ## Interface Specifications （接口规约）
 
 The specifications of interfaces used in interactions among subsystems
