@@ -14,10 +14,6 @@
 
 
 
-![2](./image/qxc/PrototypeDesign_TS_2.png)
-
-
-
 
 
 ## Technology Architecture (技术架构)
